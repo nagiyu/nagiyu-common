@@ -1,0 +1,44 @@
+---
+sources:
+  - src/error-event/types.ts
+  - src/error-event/event-id.ts
+  - src/error-event/error-context.ts
+  - src/api/error-utils.ts
+---
+
+# エラーイベントの型とヘルパー
+
+エラーイベントの型と、ID の生成、例外から context を組み立てる関数。エラーイベントの定義は [ErrorEvent (エラーイベント)](https://github.com/nagiyu/nagiyu-platform/blob/develop/docs/platform/specs/term/error-event.md)、保存先は [エラーイベントのテーブル](https://github.com/nagiyu/nagiyu-platform/blob/develop/docs/platform/specs/data/error-events.md) にある。メインの `@nagiyu/common` から import する。
+
+## 使い方
+
+| 名前 | 内容 |
+|---|---|
+| `ErrorEvent` | 保存される 1 件のエラーイベントの型 |
+| `ERROR_SEVERITIES` / `ErrorSeverity` | 重大度の一覧と型 |
+| `ERROR_SOURCES` / `ErrorSource` | 発生源の一覧と型 |
+| `isErrorSeverity(value)` / `isErrorSource(value)` | `unknown` が、一覧のいずれかかを判定する型ガード。文字列でなければ `false` |
+| `generateEventId()` | 新しいイベント ID を返す |
+| `buildErrorContext(error)` | 例外から context の項目を組み立てる |
+
+`ErrorEvent` の項目と、重大度・発生源の値の意味は [ErrorEvent (エラーイベント)](https://github.com/nagiyu/nagiyu-platform/blob/develop/docs/platform/specs/term/error-event.md) にある。`ERROR_SEVERITIES` と `ERROR_SOURCES` は配列で、型はこれらから導く。保存データの検証と型を、同じ定義から行うため。
+
+## 振る舞い
+
+### `generateEventId`
+
+`globalThis.crypto.randomUUID()` の値を返す。ID の形式は実装の詳細なので、呼び出し側は文字列としてだけ扱う。ブラウザとサーバーのどちらにバンドルされても動く。
+
+### `buildErrorContext`
+
+例外から、次の項目を持つオブジェクトを返す。`ErrorEvent` の `context` に入れる JSON の元にする。
+
+| 項目 | 内容 |
+|---|---|
+| `errorName` | `Error` なら `name`。それ以外は `typeof` の結果 (`string` など) |
+| `errorMessage` | `Error` なら `message`。それ以外は `String(値)` |
+| `errorStack` | `Error` で `stack` があるときだけ持つ。`Error` 以外では、キー自体を持たない |
+
+## 理由
+
+`buildErrorContext` に組み立てを集めているのは、報告の箇所ごとに手書きすると項目がばらつき、Admin で同じ観点で調べられなくなるため。
