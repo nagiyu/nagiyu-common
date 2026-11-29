@@ -1,6 +1,6 @@
 {
   "name": "@nagiyu/common",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "nagiyu のサービスと共通ライブラリが使う、フレームワークに依存しない共通の型と関数",
   "license": "MIT OR Apache-2.0",
   "repository": {
