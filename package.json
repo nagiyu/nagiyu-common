@@ -1,17 +1,62 @@
 {
-  "name": "@nagiyu/package-name",
-  "version": "0.0.0",
-  "description": "",
+  "name": "@nagiyu/common",
+  "version": "0.2.1",
+  "description": "nagiyu のサービスと共通ライブラリが使う、フレームワークに依存しない共通の型と関数",
   "license": "MIT OR Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/nagiyu/repository-name.git"
+    "url": "git+https://github.com/nagiyu/nagiyu-common.git"
+  },
+  "type": "module",
+  "main": "dist/cjs/index.js",
+  "types": "dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js",
+      "require": "./dist/cjs/index.js"
+    },
+    "./push": {
+      "types": "./dist/src/push/index.d.ts",
+      "import": "./dist/src/push/index.js",
+      "require": "./dist/cjs/push/index.js"
+    }
   },
   "files": [
+    "dist/src",
+    "dist/cjs",
     "MIT_LICENSE",
     "Apache_LICENSE"
   ],
+  "scripts": {
+    "build": "rm -rf dist && tsc && tsc -p tsconfig.cjs.json && node scripts/write-cjs-marker.mjs",
+    "prepack": "npm run build",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "lint": "eslint 'src/**/*.ts' 'tests/**/*.ts'",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check:package": "bash scripts/check-package.sh"
+  },
+  "dependencies": {
+    "web-push": "^4.0.0"
+  },
   "engines": {
     "node": ">=26"
+  },
+  "devDependencies": {
+    "@jest/types": "^30.5.1",
+    "@nagiyu/eslint-config": "^0.1.1",
+    "@nagiyu/tsconfig": "^0.1.1",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^26.6.11",
+    "@types/web-push": "^3.6.4",
+    "eslint": "^10.16.0",
+    "jest": "^30.5.2",
+    "prettier": "^3.10.1",
+    "ts-jest": "^29.4.15",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.3"
   }
 }
