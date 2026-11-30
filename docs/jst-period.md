@@ -1,6 +1,7 @@
 ---
 sources:
   - src/format/jst-period.ts
+sources_hash: 88b4e9eca8ff5021395fa8493d374d2deb88a0337ed93e19276e72b82b21c457
 ---
 
 # 日本時間の期間

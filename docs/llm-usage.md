@@ -2,6 +2,7 @@
 sources:
   - src/llm-usage/types.ts
   - src/llm-usage/usage-log.ts
+sources_hash: 9fdd1b7c5dcb01c52ecb1746e76957218769aa4637c4d6cc09822746a1423c9a
 ---
 
 # LLM のトークン使用量のログ

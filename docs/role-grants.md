@@ -1,6 +1,7 @@
 ---
 sources:
   - src/auth/role-grants.ts
+sources_hash: 2579def88bb05fb0ad99c2f835f3efcb1ad0fe9a0db85acf856abe8abcb2199e
 ---
 
 # 課金の権利

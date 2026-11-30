@@ -4,6 +4,7 @@ sources:
   - src/error-event/event-id.ts
   - src/error-event/error-context.ts
   - src/api/error-utils.ts
+sources_hash: ba9a16315be35b661b197eb1693ae869bf7c7972949e838312ede8348ff2a8b7
 ---
 
 # エラーイベントの型とヘルパー
