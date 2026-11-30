@@ -4,6 +4,7 @@ sources:
   - src/auth/roles.ts
   - src/auth/permissions.ts
   - src/auth/auth-error.ts
+sources_hash: 5fe87bc2029a738930c6c643ee9d7345ffbe16a39acf71f93018926ba36bf7c4
 ---
 
 # ロールと権限
