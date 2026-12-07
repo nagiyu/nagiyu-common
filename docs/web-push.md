@@ -9,7 +9,7 @@ sources:
   - src/push/vapid.ts
   - src/push-subscription/endpoint.ts
   - src/push-subscription/subscription-id.ts
-sources_hash: 2934a54821bb107f4c3e24e7b5bec843bc993a88dbedaa44c7a492107304ae29
+sources_hash: 6ba696fcbe00cf3ed5d9727779af48fb3ac27c1a5a4c20eb9dfd04b0c58e6b0e
 ---
 
 # Web Push
