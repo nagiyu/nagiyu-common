@@ -9,6 +9,7 @@ sources:
   - src/push/vapid.ts
   - src/push-subscription/endpoint.ts
   - src/push-subscription/subscription-id.ts
+sources_hash: 1b3828e256255058ef5000d8f23908043001d40a0b6e484e8657eecbfeced906
 ---
 
 # Web Push
@@ -22,14 +23,14 @@ Web Push は、ブラウザでの購読 (画面、react、browser)、サーバ�
 | 層 | 受け持つこと | 文書 |
 |---|---|---|
 | 画面 (サービス) | 購読の操作の入口。`usePushSubscription` の `subscribe()` を呼ぶ | 下の図 |
-| `@nagiyu/react` | 購読の状態を持つ hook と、layout に置いて再購読する `ServiceWorkerRegistration` | [Push の購読](https://github.com/nagiyu/nagiyu-platform/blob/develop/docs/platform/specs/lib/react/push-subscription.md) |
-| `@nagiyu/browser` | 通知の許可、Service Worker の登録、購読の作成、公開鍵の取得、サーバーへの送信 | [Web Push (ブラウザ)](https://github.com/nagiyu/nagiyu-platform/blob/develop/docs/platform/specs/lib/browser/web-push.md) |
-| `@nagiyu/nextjs` | 公開鍵を返す API、購読を受け付ける API (認証・検証・ID の採番・保存のフック) | [Push のルート](https://github.com/nagiyu/nagiyu-platform/blob/develop/docs/platform/specs/lib/nextjs/push-routes.md) |
+| `@nagiyu/react` | 購読の状態を持つ hook と、layout に置いて再購読する `ServiceWorkerRegistration` | [Push の購読](https://github.com/nagiyu/nagiyu-react/blob/develop/docs/push-subscription.md) |
+| `@nagiyu/browser` | 通知の許可、Service Worker の登録、購読の作成、公開鍵の取得、サーバーへの送信 | [Web Push (ブラウザ)](https://github.com/nagiyu/nagiyu-browser/blob/develop/docs/web-push.md) |
+| `@nagiyu/nextjs` | 公開鍵を返す API、購読を受け付ける API (認証・検証・ID の採番・保存のフック) | [Push のルート](https://github.com/nagiyu/nagiyu-nextjs/blob/develop/docs/push-routes.md) |
 | `@nagiyu/common` | 購読の endpoint の検証、購読 ID の採番、VAPID 設定、通知の送信 | このページ |
 
 ### 購読
 
-再購読の流れは購読と同じで、許可のダイアログを出さない点が違う ([Web Push (ブラウザ)](https://github.com/nagiyu/nagiyu-platform/blob/develop/docs/platform/specs/lib/browser/web-push.md))。
+再購読の流れは購読と同じで、許可のダイアログを出さない点が違う ([Web Push (ブラウザ)](https://github.com/nagiyu/nagiyu-browser/blob/develop/docs/web-push.md))。
 
 ```mermaid
 sequenceDiagram
@@ -78,7 +79,7 @@ sequenceDiagram
 
 - 購読の検証 (`checkPushEndpoint`) と ID の採番 (`createSubscriptionId`) は、`@nagiyu/common` が受け持つ。購読を受け付ける API (`@nagiyu/nextjs`) と、送信の前の確認が、同じ判定を使う
 
-購読の手続きの関数ごとの違い (初回の購読と再購読、未ログインの扱い) は [Web Push (ブラウザ)](https://github.com/nagiyu/nagiyu-platform/blob/develop/docs/platform/specs/lib/browser/web-push.md) にある。
+購読の手続きの関数ごとの違い (初回の購読と再購読、未ログインの扱い) は [Web Push (ブラウザ)](https://github.com/nagiyu/nagiyu-browser/blob/develop/docs/web-push.md) にある。
 
 ## 使い方
 

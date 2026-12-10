@@ -5,6 +5,7 @@ sources:
   - src/constants/http-status.ts
   - src/api/types.ts
   - src/api/error-utils.ts
+sources_hash: 84977ca1000466fe856a4b9c9e56a7c7cf39e563a5d096c296df28c2aa2261c0
 ---
 
 # エラーコード・エラーメッセージ・応答の型

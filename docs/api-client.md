@@ -4,6 +4,7 @@ sources:
   - src/api/error-handler.ts
   - src/api/types.ts
   - src/async/sleep.ts
+sources_hash: fca45b2370b04ae0138d614165ded55528efefba588bd85798c0b6b048579b5b
 ---
 
 # API クライアント

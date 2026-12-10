@@ -4,6 +4,7 @@ sources:
   - src/auth/roles.ts
   - src/auth/permissions.ts
   - src/auth/auth-error.ts
+sources_hash: 5fe87bc2029a738930c6c643ee9d7345ffbe16a39acf71f93018926ba36bf7c4
 ---
 
 # ロールと権限
@@ -109,7 +110,7 @@ const canRead = hasUserPermission(session?.user, 'stocks:read');
 
 メッセージの文言は [エラーコードとエラーメッセージ](./error-codes.md) にある。
 
-`@nagiyu/nextjs` にも同名の `getAuthError` がある ([with-auth](https://github.com/nagiyu/nagiyu-platform/blob/develop/docs/platform/specs/lib/nextjs/with-auth.md))。違いは次のとおり。こちらは `permission` が必須で、`Session` を受け取る。未認証のメッセージは `COMMON_ERROR_MESSAGES.UNAUTHORIZED` (`@nagiyu/nextjs` のものは `ログインが必要です`)。`@nagiyu/nextjs` のものは `permission` を省略でき、`user.roles` を持つセッションなら受け取る。
+`@nagiyu/nextjs` にも同名の `getAuthError` がある ([with-auth](https://github.com/nagiyu/nagiyu-nextjs/blob/develop/docs/with-auth.md))。違いは次のとおり。こちらは `permission` が必須で、`Session` を受け取る。未認証のメッセージは `COMMON_ERROR_MESSAGES.UNAUTHORIZED` (`@nagiyu/nextjs` のものは `ログインが必要です`)。`@nagiyu/nextjs` のものは `permission` を省略でき、`user.roles` を持つセッションなら受け取る。
 
 ## 理由
 

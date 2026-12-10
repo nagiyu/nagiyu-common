@@ -4,6 +4,7 @@ sources:
   - src/validation/helpers.ts
   - src/validation/require-env.ts
   - src/validation/invalid-input-error.ts
+sources_hash: 44976eaa14d34fff07ce68368d098a10859c43648d9f9d7bbea108e40d6fa15b
 ---
 
 # バリデーションの部品
@@ -58,4 +59,4 @@ sources:
 ## 理由
 
 - `InvalidInputError` を文言ではなくクラスで見分けるのは、文言を変えたときに黙って 500 になるのを避けるため
-- 名前に `Invalid` を含めるのは、`@nagiyu/nextjs` の `handleApiError` が例外の名前で 400 に振り分けるのに合わせるため。詳しくは [エラーレスポンス](https://github.com/nagiyu/nagiyu-platform/blob/develop/docs/platform/specs/lib/nextjs/error-response.md) にある
+- 名前に `Invalid` を含めるのは、`@nagiyu/nextjs` の `handleApiError` が例外の名前で 400 に振り分けるのに合わせるため。詳しくは [エラーレスポンス](https://github.com/nagiyu/nagiyu-nextjs/blob/develop/docs/error-response.md) にある
