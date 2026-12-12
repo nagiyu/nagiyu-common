@@ -4,7 +4,7 @@ sources:
   - src/format/jst.ts
   - src/format/price.ts
   - src/format/timestamp.ts
-sources_hash: 4030e480a51710e8ef185b62e7fb8166b3974c8d332f99a25ec81d160e640c63
+sources_hash: 9a465cfc751b338e8f1af1a8cdda885f79aaa1960d3546fd0b4f86f836cec1d7
 ---
 
 # 表示用のフォーマッタ
