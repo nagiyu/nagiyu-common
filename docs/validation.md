@@ -3,13 +3,12 @@ sources:
   - src/validation/types.ts
   - src/validation/helpers.ts
   - src/validation/require-env.ts
-  - src/validation/invalid-input-error.ts
 sources_hash: 44976eaa14d34fff07ce68368d098a10859c43648d9f9d7bbea108e40d6fa15b
 ---
 
 # バリデーションの部品
 
-入力の検証に使う結果の型、判定の関数、必須環境変数の検査、入力の誤りを表す例外。メインの `@nagiyu/common` から import する。
+入力の検証に使う結果の型、判定の関数、必須環境変数の検査。入力の誤りを表す例外 `InvalidInputError` は [失敗の種類を持つ例外](./errors.md) にある。メインの `@nagiyu/common` から import する。
 
 ## 使い方
 
@@ -20,7 +19,6 @@ sources_hash: 44976eaa14d34fff07ce68368d098a10859c43648d9f9d7bbea108e40d6fa15b
 | `isValidNumber(value, min, max)` | 数値が範囲内か |
 | `isValidTimestamp(timestamp)` | Unix ミリ秒として妥当か |
 | `requireEnv(keys)` | 必須の環境変数をまとめて取り出す |
-| `InvalidInputError` | 呼び出し側が渡した値が規則に合わないことを表す例外 |
 
 ### `ValidationResult<T>`
 
@@ -51,12 +49,3 @@ sources_hash: 44976eaa14d34fff07ce68368d098a10859c43648d9f9d7bbea108e40d6fa15b
 
 - 値は前後の空白を取り除いた文字列。空文字 (空白だけを含む) は未設定とみなす
 - 足りないキーを集め、1 つでもあれば `必要な環境変数が設定されていません: KEY1, KEY2` の `Error` を投げる。キーは渡した順に並ぶ
-
-### `InvalidInputError`
-
-`Error` を継承し、`name` が `InvalidInputError`。受け手 (API のルートなど) は、文言ではなくクラスで 400 に振り分ける。
-
-## 理由
-
-- `InvalidInputError` を文言ではなくクラスで見分けるのは、文言を変えたときに黙って 500 になるのを避けるため
-- 名前に `Invalid` を含めるのは、`@nagiyu/nextjs` の `handleApiError` が例外の名前で 400 に振り分けるのに合わせるため。詳しくは [エラーレスポンス](https://github.com/nagiyu/nagiyu-nextjs/blob/develop/docs/error-response.md) にある

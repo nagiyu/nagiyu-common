@@ -14,6 +14,10 @@ export * from './format/index.js';
 
 // Validation module - Common validation utilities
 export * from './validation/index.js';
+
+// Errors module - 失敗の種類を持つ例外
+export * from './errors/index.js';
+
 // Logger module - Structured logging functionality
 export * from './logger/index.js';
 
