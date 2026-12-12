@@ -2,6 +2,20 @@ import { describe, it, expect } from '@jest/globals';
 import { formatFileSize } from '../../../src/format/file-size.js';
 
 describe('formatFileSize', () => {
+  describe('1 KB 未満はバイト単位で表示する', () => {
+    it('0 バイトは "0 B"', () => {
+      expect(formatFileSize(0)).toBe('0 B');
+    });
+
+    it('10 バイト', () => {
+      expect(formatFileSize(10)).toBe('10 B');
+    });
+
+    it('1023 バイト（境界値直前）', () => {
+      expect(formatFileSize(1023)).toBe('1023 B');
+    });
+  });
+
   describe('1 MB 未満は KB 単位で表示する', () => {
     it('512 KB', () => {
       expect(formatFileSize(512 * 1024)).toBe('512.0 KB');
@@ -15,8 +29,8 @@ describe('formatFileSize', () => {
       expect(formatFileSize(1.5 * 1024)).toBe('1.5 KB');
     });
 
-    it('0 バイトは "0.0 KB"', () => {
-      expect(formatFileSize(0)).toBe('0.0 KB');
+    it('1 KB（境界値）', () => {
+      expect(formatFileSize(1024)).toBe('1.0 KB');
     });
   });
 

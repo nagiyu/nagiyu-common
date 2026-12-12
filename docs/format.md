@@ -15,7 +15,7 @@ sources_hash: 4030e480a51710e8ef185b62e7fb8166b3974c8d332f99a25ec81d160e640c63
 
 | 関数 | 引数 | 戻り値 |
 |---|---|---|
-| `formatFileSize(bytes)` | バイト数 | `1.5 KB` や `2.3 MB` の形の文字列 |
+| `formatFileSize(bytes)` | バイト数 | `512 B`、`1.5 KB`、`2.3 MB` の形の文字列 |
 | `formatJstDateTime(value, options?)` | Unix ミリ秒または `Date`、`{ seconds?: boolean }` | 日本時間の `YYYY/MM/DD HH:mm`。`seconds: true` なら `YYYY/MM/DD HH:mm:ss` |
 | `formatJstDate(value)` | Unix ミリ秒または `Date` | 日本時間の `YYYY/MM/DD` |
 | `formatPrice(value)` | 数値 | 小数点以下 2 桁の文字列 |
@@ -32,7 +32,8 @@ formatPrice(120); // "120.00"
 
 ### ファイルサイズ
 
-- 1 MB (1024 × 1024 バイト) 未満は、`バイト数 / 1024` を KB として、小数点以下 1 桁で表示する。0 は `0.0 KB`
+- 1 KB (1024 バイト) 未満は、バイト数をそのまま `B` を付けて表示する。0 は `0 B`
+- 1 KB 以上 1 MB (1024 × 1024 バイト) 未満は、`バイト数 / 1024` を KB として、小数点以下 1 桁で表示する
 - 1 MB 以上は、MB として小数点以下 1 桁で表示する。GB 以上の単位はなく、大きい値も MB で表す
 
 ### 日本時間の日時
