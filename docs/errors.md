@@ -4,7 +4,7 @@ sources:
   - src/errors/not-found-error.ts
   - src/errors/already-exists-error.ts
   - src/errors/invalid-input-error.ts
-sources_hash: 0
+sources_hash: 318e65594b7def4e9c4ba918db640854672029071f0f1c271fd84f519abc77ab
 ---
 
 # 失敗の種類を持つ例外
